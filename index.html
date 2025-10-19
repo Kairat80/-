@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 9 Forms</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: aquamarine;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .form-container {
+      background-color: white;
+      max-width: 450px;
+      width: 90%;
+      margin: auto;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      margin-top: 50px;
+    }
+
+    .form-heading {
+      margin-top: 0;
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: 0.75px;
+    }
+
+    .field {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      letter-spacing: 0.75px;
+      color: #444;
+      position: absolute;
+      top: 0.6rem;
+      left: 0;
+      transition: 0.2s ease;
+      pointer-events: none;
+    }
+
+    .focused {
+      transform: translateY(-1.2rem) scale(0.75);
+      color: rgb(64, 150, 150);
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      padding: 0.6rem 0;
+      border: none;
+      border-bottom: 2px solid #ccc;
+      outline: none;
+      font-size: 1rem;
+      background-color: transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus {
+      border-color: rgb(71, 207, 162);
+    }
+
+    #submit {
+      border: none;
+      background-color: rgb(41, 121, 121);
+      color: #fff;
+      border-radius: 6px;
+      padding: 0.6rem 1rem;
+      width: 150px;
+      float: right;
+      box-shadow: 2px 2px 10px 0 rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    #submit:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    html {
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h3 class="form-heading">Our form</h3>
+    <form id="form">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name">
+      </div>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email">
+      </div>
+      <input type="submit" id="submit" value="Send">
+    </form>
+  </div>
+
+  <script>
+  
+    const inputs = document.querySelectorAll('input[type="text"], input[type="email"]');
+
+    inputs.forEach(input => {
+      const label = input.previousElementSibling;
+
+    
+      input.addEventListener('focus', () => {
+        label.classList.add('focused');
+      });
+
+     
+      input.addEventListener('blur', () => {
+        if (input.value.trim() === '') {
+          label.classList.remove('focused');
+        }
+      });
+
+      
+      if (input.value.trim() !== '') {
+        label.classList.add('focused');
+      }
+    });
+
+   
+    inputs.forEach(input => {
+      input.addEventListener('focusin', () => {
+        console.log(`${input.id} focus in`);
+      });
+
+      input.addEventListener('focusout', () => {
+        console.log(`${input.id} focus out`);
+      });
+    });
+  </script>
+
+</body>
+</html>
